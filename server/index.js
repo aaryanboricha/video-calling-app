@@ -11,11 +11,14 @@ const app = express();
 const server = http.createServer(app);
 
 const allowedOrigins = [
-    "https://video-calling-app-coral-omega.vercel.app",
-    "http://localhost:5173"
+    "http://localhost:5173",
+    "https://video-calling-1thvo59fk-aaryan-3f6b.vercel.app"
 ];
 
-app.use(cors({ origin: allowedOrigins }));
+app.use(cors({
+    origin: allowedOrigins,
+    methods: ["GET", "POST"]
+}));
 app.use(express.json());
 
 const io = new Server(server, {
