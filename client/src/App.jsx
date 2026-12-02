@@ -27,7 +27,7 @@ import {
   loadImageFromFile
 } from "./media/virtualBackground";
 
-const SOCKET_SERVER_URL = "http://localhost:5001";
+const SOCKET_SERVER_URL = "https://video-calling-app-zu1e.onrender.com";
 const ACTION_TIMEOUT_MS = 5000;
 const CALL_END_ANIMATION_MS = 1750;
 const DEFAULT_MAX_PARTICIPANTS = 4;
@@ -156,7 +156,7 @@ function App() {
         audioCtxRef.current = new AudioCtx();
       }
       if (audioCtxRef.current.state === "suspended") {
-        audioCtxRef.current.resume().catch(() => {});
+        audioCtxRef.current.resume().catch(() => { });
       }
       return audioCtxRef.current;
     } catch {
@@ -199,7 +199,7 @@ function App() {
       };
 
       if (ctx.state === "suspended") {
-        ctx.resume().then(triggerTone).catch(() => {});
+        ctx.resume().then(triggerTone).catch(() => { });
       } else {
         triggerTone();
       }
@@ -653,10 +653,10 @@ function App() {
         return prev.map((p) =>
           p.socketId === remoteSocketId
             ? {
-                ...p,
-                stream: remoteStream,
-                hasVideoStream: p.hasVideoStream || hasVideo
-              }
+              ...p,
+              stream: remoteStream,
+              hasVideoStream: p.hasVideoStream || hasVideo
+            }
             : p
         );
       });
@@ -869,13 +869,13 @@ function App() {
         prev.map((p) =>
           p.socketId === socketId
             ? {
-                ...p,
-                mediaState: {
-                  isAudioMuted: Boolean(m),
-                  isVideoOff: Boolean(v),
-                  isScreenSharing: Boolean(s)
-                }
+              ...p,
+              mediaState: {
+                isAudioMuted: Boolean(m),
+                isVideoOff: Boolean(v),
+                isScreenSharing: Boolean(s)
               }
+            }
             : p
         )
       );
@@ -934,7 +934,7 @@ function App() {
       meetingSessionRef.current += 1;
       cleanupAllPeers();
       stopLocalMedia();
-      audioCtxRef.current?.close?.().catch(() => {});
+      audioCtxRef.current?.close?.().catch(() => { });
       audioCtxRef.current = null;
       socket.removeAllListeners();
       socket.disconnect();
